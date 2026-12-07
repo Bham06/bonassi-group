@@ -763,8 +763,12 @@ ul, ol { margin: 0; padding: 0; }
 
 .marquee.is-ready .marquee__track { animation: marquee var(--marquee-duration, 50s) linear infinite; }
 /* Stop while someone is pointing at or tabbing through the logos */
-.marquee.is-ready:hover .marquee__track,
-.marquee.is-ready:focus-within .marquee__track { animation-play-state: paused; }
+/* Pause only while the pointer is on a logo (on devices with a real pointer, since touch "hover" sticks after a tap),
+   or while a logo has keyboard focus. A mouse click leaves focus on the link but isn't :focus-visible, so scrolling carries on. */
+@media (hover: hover) {
+  .marquee.is-ready .marquee__track:has(.partner:hover) { animation-play-state: paused; }
+}
+.marquee.is-ready .marquee__track:has(.partner:focus-visible) { animation-play-state: paused; }
 @keyframes marquee { to { transform: translateX(-50%); } }
 
 @media (max-width: 960px) {

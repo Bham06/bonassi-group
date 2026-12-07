@@ -163,7 +163,7 @@
   }
 
   /* Partner logo strip: duplicate the list once for a seamless loop and
-     scroll at a steady speed. Hover or keyboard focus pauses it (CSS). */
+     scroll at a steady speed. Hovering a logo or tabbing to one pauses it (CSS). */
   var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   document.querySelectorAll("[data-marquee]").forEach(function (marquee) {
     var track = marquee.querySelector(".marquee__track");
