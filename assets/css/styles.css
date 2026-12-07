@@ -295,12 +295,12 @@ ul, ol { margin: 0; padding: 0; }
 /* where each photo is anchored when the banner crops it */
 .hero__slide--ndt { object-position: 50% 45%; }
 .hero__slide--adv-ndt { object-position: 45% 40%; }
-.hero__slide--boro { object-position: 56% 50%; }
+.hero__slide--boro { object-position: 45% 50%; }
 .hero__slide--rope { object-position: 62% 70%; }
 .hero__slide--blast { object-position: 62% 50%; }
 .hero__slide--facility { object-position: 62% 35%; }
 .hero__slide--weld { object-position: 58% 40%; }
-.hero__slide--pumps { object-position: 50% 50%; }
+.hero__slide--pumps { object-position: 55% 50%; }
 .hero__slide--valves { object-position: 50% 45%; }
 .hero__slide--scaffold { object-position: 68% 40%; }
 .hero__slide--elec { object-position: 60% 55%; }
