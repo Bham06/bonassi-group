@@ -14,8 +14,8 @@
   var hero = document.querySelector(".hero");
   if (hero) setTimeout(function () { hero.classList.add("is-settled"); }, 3400);
 
-  /* Hero background slideshow, led by the services strip beneath it: the photo always shows the service at the
-     front (left end) of the strip, and that service is highlighted. Photos after the first are fetched one step
+  /* Hero background slideshow, led by the services strip beneath it: the photo always shows the service in the
+     middle of the strip, and that service is highlighted. Photos after the first are fetched one step
      ahead (data-src -> src). With reduced motion the strip and photo stay still. */
   var show = document.querySelector("[data-slideshow]");
   var servicesStrip = document.querySelector(".marquee--services");
@@ -28,10 +28,10 @@
       var img = slides[i % count];
       if (img.getAttribute("data-src") && !img.getAttribute("src")) img.setAttribute("src", img.getAttribute("data-src"));
     };
-    // The front service: the one at the strip's left end, until it has slid out past the edge (16px in, where
-    // the edge fade ends). The strip holds the list twice (for its loop), so item i is service i % count.
-    var frontService = function () {
-      var x = servicesStrip.getBoundingClientRect().left + 16;
+    // The service in the middle of the strip: the one whose slot covers the strip's centre.
+    // The strip holds the list twice (for its loop), so item i is service i % count.
+    var middleService = function () {
+      var box = servicesStrip.getBoundingClientRect(), x = box.left + box.width / 2;
       var items = servicesStrip.querySelectorAll(".marquee__item");
       for (var i = 0; i < items.length; i++) {
         var r = items[i].getBoundingClientRect();
@@ -54,7 +54,7 @@
       lastSwitch = Date.now();
       load(k + 1);                                            // fetch the next one while this one shows
     };
-    var check = function () { showService(frontService()); };
+    var check = function () { showService(middleService()); };
     var start = function () { if (!timer) timer = setInterval(check, 250); };
     var stop = function () { clearInterval(timer); timer = null; };
     if (count > 1 && !stillOnly) {
@@ -213,7 +213,8 @@
   }
 
   /* Sliding strips (partner logos, hero services): duplicate the list once for a seamless loop and
-     scroll at a steady speed (data-speed, px/s). Hovering an item, or tabbing to a logo, pauses it (CSS). */
+     scroll at a steady pace (data-speed in px/s, or data-dwell in ms per item). Hovering or tabbing to a partner
+     logo pauses the partners strip (CSS); the services strip never pauses. */
   var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   document.querySelectorAll("[data-marquee]").forEach(function (marquee) {
     var track = marquee.querySelector(".marquee__track");
@@ -227,9 +228,19 @@
       track.appendChild(clone);
     });
     var speed = parseFloat(marquee.getAttribute("data-speed")) || 32; // pixels per second
+    var dwell = parseFloat(marquee.getAttribute("data-dwell"));       // or: milliseconds per item (equal-width items)
     function setSpeed() {
       var oneSet = track.scrollWidth / 2;
-      track.style.setProperty("--marquee-duration", Math.max(28, oneSet / speed) + "s");
+      var duration = dwell ? originals.length * dwell / 1000 : Math.max(28, oneSet / speed);
+      track.style.setProperty("--marquee-duration", duration + "s");
+      if (marquee.hasAttribute("data-start-centred")) {
+        // Start with the first item in the middle of the strip (its copy, just right of centre), by starting the
+        // loop part-way through. At progress p, the copy of item 0 sits (n - n * p) item-widths from the left.
+        var n = originals.length;
+        var visible = marquee.getBoundingClientRect().width / originals[0].getBoundingClientRect().width;
+        var p = (n - (visible / 2 - 0.05)) / n;
+        track.style.animationDelay = (-p * duration) + "s";
+      }
     }
     setSpeed();
     window.addEventListener("load", setSpeed);

@@ -15,7 +15,7 @@
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
   <link rel="preload" href="assets/fonts/Montserrat-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/styles.css?v=160cd2d8">
+  <link rel="stylesheet" href="assets/css/styles.css?v=29e6f018">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -78,11 +78,11 @@
     <!-- Hero: the brand statement from the identity guide -->
     <section class="hero" aria-labelledby="hero-title">
       <!-- Background slideshow: one photo per service, in the same order as the services strip below.
-           main.js shows the photo of whichever service is at the front of the strip, and highlights it.
+           main.js shows the photo of whichever service is in the middle of the strip, and highlights it.
            Only the first photo loads with the page; main.js loads each of the others (data-src) just before it's needed. -->
       <div class="hero__media" data-slideshow>
-        <img class="hero__slide hero__slide--ndt is-active" src="assets/img/hero-ndt.jpg" alt="" width="2000" height="1125" fetchpriority="high">
-        <img class="hero__slide hero__slide--adv-ndt" data-src="assets/img/hero-advanced-ndt.jpg" alt="" width="2000" height="1177">
+        <img class="hero__slide hero__slide--ndt is-active" src="assets/img/hero-ndt.jpg" alt="" width="1600" height="941" fetchpriority="high">
+        <img class="hero__slide hero__slide--adv-ndt" data-src="assets/img/hero-advanced-ndt.jpg" alt="" width="1181" height="695">
         <img class="hero__slide hero__slide--boro" data-src="assets/img/hero-borescoping.jpg" alt="" width="1600" height="855">
         <img class="hero__slide hero__slide--rope" data-src="assets/img/hero-rope-access.jpg" alt="" width="2200" height="1294">
         <img class="hero__slide hero__slide--blast" data-src="assets/img/hero-blasting-painting.jpg" alt="" width="2000" height="1177">
@@ -108,7 +108,7 @@
         <div class="hero__foot">
           <!-- Services strip: scrolls like the partners strip (main.js duplicates the list for the loop).
                The service matching the photo on screen is highlighted. -->
-          <div class="marquee marquee--services" data-marquee data-speed="20">
+          <div class="marquee marquee--services" data-marquee data-dwell="6500" data-start-centred>
             <ul class="marquee__track hero__services" aria-label="Our services">
               <li class="marquee__item is-current"><span class="hero__service">Non-destructive testing</span></li>
               <li class="marquee__item"><span class="hero__service">Advanced NDT</span></li>
@@ -365,6 +365,6 @@
     </div>
   </footer>
 
-  <script src="assets/js/main.js?v=e7187cb8" defer></script>
+  <script src="assets/js/main.js?v=7676e685" defer></script>
 </body>
 </html>
