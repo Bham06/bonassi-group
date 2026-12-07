@@ -123,6 +123,8 @@ ul, ol { margin: 0; padding: 0; }
 .section-head__intro { margin: 0; color: var(--ink-soft); max-width: 46ch; }
 .section-head--solo { grid-template-columns: 1fr; }
 
+/* The company name, picked out in brand orange. The deeper orange and the heavier weight keep it readable on white. */
+.brand-name { color: var(--orange-dark); font-weight: 600; font-style: italic; }
 .lead {
   font-size: clamp(1.25rem, 1.9vw, 1.5rem);
   font-weight: 300;
@@ -321,6 +323,8 @@ ul, ol { margin: 0; padding: 0; }
   color: rgba(255,255,255,.78);
 }
 .hero__sectors { display: flex; flex-wrap: wrap; gap: 8px 36px; list-style: none; }
+/* negative margins centre the mark on the text line without making the row taller */
+.hero__mark { display: block; width: 33px; height: 32px; margin-block: -5px; }
 /* The label for the photo on screen lights up, with an orange marker on the rule above it, like a slide indicator */
 .hero__sectors li { position: relative; transition: color 400ms ease; }
 .hero__sectors li.is-current { color: var(--white); }
@@ -511,7 +515,6 @@ ul, ol { margin: 0; padding: 0; }
 
 /* ---------- About: overview, mission, mark ---------- */
 .overview-light .overview__text { color: var(--navy); }
-.overview-light .overview__text strong { color: var(--navy); }
 .overview {
   background: var(--navy);
   color: var(--white);
@@ -700,6 +703,7 @@ ul, ol { margin: 0; padding: 0; }
   .hero { min-height: 0; }
   .hero__content { padding-top: 120px; }
   .hero__foot { flex-direction: column; }
+  .hero__mark { margin-block: 10px 0; }
   .hero__sectors li::before { display: none; }
   .service-list { grid-template-columns: 1fr; }
   .discipline .service-list li:nth-child(2) { border-top-color: var(--navy-200); }
