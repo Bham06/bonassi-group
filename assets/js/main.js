@@ -20,7 +20,6 @@
   var show = document.querySelector("[data-slideshow]");
   if (show) {
     var slides = Array.prototype.slice.call(show.querySelectorAll(".hero__slide"));
-    var labels = Array.prototype.slice.call(document.querySelectorAll(".hero__services li"));
     var stillOnly = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     var current = 0, timer = null;
     var interval = parseInt(show.getAttribute("data-interval"), 10) || 2000;
@@ -37,7 +36,8 @@
       slides[current].classList.remove("is-active");
       slides[current].classList.add("is-prev");
       img.classList.add("is-active");
-      labels.forEach(function (l, i) { l.classList.toggle("is-current", i === next); });
+      // the strip holds the list twice (for its loop), so item i shows service i % count
+      document.querySelectorAll(".hero__services .marquee__item").forEach(function (l, i) { l.classList.toggle("is-current", i % slides.length === next); });
       current = next;
       load(next + 1); // fetch the one after while this one is on screen
     };

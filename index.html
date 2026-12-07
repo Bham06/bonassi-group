@@ -15,7 +15,7 @@
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
   <link rel="preload" href="assets/fonts/Montserrat-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/styles.css?v=19a82cba">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -24,8 +24,8 @@
     <div class="wrap topbar__inner">
       <p class="topbar__tag bar-row"><span>Efficient</span> <span class="bar-row__bar" aria-hidden="true"></span> <span>Consistent</span> <span class="bar-row__bar" aria-hidden="true"></span> <span>Safe</span></p>
       <ul class="topbar__list">
-        <li><a href="mailto:info@bonassigroup.com"><svg class="topbar__icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg><span class="topbar__text">info@bonassigroup.com</span></a></li>
-        <li><a href="tel:+2347038589258"><svg class="topbar__icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h3.5l1.8 4.6-2.3 1.4a12 12 0 0 0 6 6l1.4-2.3L20 15.5V19a1.9 1.9 0 0 1-2 2A16 16 0 0 1 3 6a1.9 1.9 0 0 1 2-2z"/></svg><span class="topbar__text">+234 703 858 9258</span></a></li>
+        <li><a href="mailto:info@bonassigroup.com"><svg class="topbar__icon" width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg><span class="topbar__text">info@bonassigroup.com</span></a></li>
+        <li><a href="tel:+2347038589258"><svg class="topbar__icon" width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h3.5l1.8 4.6-2.3 1.4a12 12 0 0 0 6 6l1.4-2.3L20 15.5V19a1.9 1.9 0 0 1-2 2A16 16 0 0 1 3 6a1.9 1.9 0 0 1 2-2z"/></svg><span class="topbar__text">+234 703 858 9258</span></a></li>
       </ul>
     </div>
   </div>
@@ -84,7 +84,7 @@
       <div class="hero__media" data-slideshow data-interval="5500">
         <img class="hero__slide hero__slide--ndt is-active" src="assets/img/hero-ndt.jpg" alt="" width="2000" height="1125" fetchpriority="high">
         <img class="hero__slide hero__slide--adv-ndt" data-src="assets/img/hero-advanced-ndt.jpg" alt="" width="2000" height="1177">
-        <img class="hero__slide hero__slide--boro" data-src="assets/img/hero-borescoping.jpg" alt="" width="2000" height="1177">
+        <img class="hero__slide hero__slide--boro" data-src="assets/img/hero-borescoping.jpg" alt="" width="2000" height="1176">
         <img class="hero__slide hero__slide--rope" data-src="assets/img/hero-rope-access.jpg" alt="" width="2200" height="1294">
         <img class="hero__slide hero__slide--blast" data-src="assets/img/hero-blasting-painting.jpg" alt="" width="2000" height="1177">
         <img class="hero__slide hero__slide--facility" data-src="assets/img/hero-offshore.jpg" alt="" width="2200" height="1237">
@@ -107,20 +107,24 @@
           <a class="btn btn--ghost" href="contact.html">Talk to our team</a>
         </div>
         <div class="hero__foot">
-          <ul class="hero__services" aria-label="Our services">
-            <li class="is-current">Non-destructive testing</li>
-            <li>Advanced NDT</li>
-            <li>Borescoping</li>
-            <li>Rope access</li>
-            <li>Blasting &amp; painting</li>
-            <li>Facility maintenance</li>
-            <li>Welding &amp; fabrication</li>
-            <li>Centrifugal pumps inspection</li>
-            <li>Valves inspection &amp; calibration</li>
-            <li>Scaffolding</li>
-            <li>Electrical &amp; instrumentation troubleshooting</li>
-            <li>Civil engineering</li>
-          </ul>
+          <!-- Services strip: scrolls like the partners strip (main.js duplicates the list for the loop).
+               The service matching the photo on screen is highlighted. -->
+          <div class="marquee marquee--services" data-marquee>
+            <ul class="marquee__track hero__services" aria-label="Our services">
+              <li class="marquee__item is-current"><span class="hero__service">Non-destructive testing</span></li>
+              <li class="marquee__item"><span class="hero__service">Advanced NDT</span></li>
+              <li class="marquee__item"><span class="hero__service">Borescoping</span></li>
+              <li class="marquee__item"><span class="hero__service">Rope access</span></li>
+              <li class="marquee__item"><span class="hero__service">Blasting &amp; painting</span></li>
+              <li class="marquee__item"><span class="hero__service">Facility maintenance</span></li>
+              <li class="marquee__item"><span class="hero__service">Welding &amp; fabrication</span></li>
+              <li class="marquee__item"><span class="hero__service">Centrifugal pumps inspection</span></li>
+              <li class="marquee__item"><span class="hero__service">Valves inspection &amp; calibration</span></li>
+              <li class="marquee__item"><span class="hero__service">Scaffolding</span></li>
+              <li class="marquee__item"><span class="hero__service">Electrical &amp; instrumentation troubleshooting</span></li>
+              <li class="marquee__item"><span class="hero__service">Civil engineering</span></li>
+            </ul>
+          </div>
           <img class="hero__mark" src="assets/img/logo-mark-orange.svg" alt="" width="33" height="32">
         </div>
       </div>
@@ -380,6 +384,6 @@
     </div>
   </footer>
 
-  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/main.js?v=ea4dc6e3" defer></script>
 </body>
 </html>
