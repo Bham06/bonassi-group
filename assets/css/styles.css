@@ -197,15 +197,11 @@ ul, ol { margin: 0; padding: 0; }
 .topbar__list { display: flex; gap: 28px; list-style: none; }
 .topbar a { text-decoration: none; color: var(--navy-100); white-space: nowrap; }
 .topbar a:hover { color: var(--white); }
-.topbar__tag { margin: 0; color: var(--white); white-space: nowrap; }
-/* orange bars between the three words, drawn rather than typed so screen readers don't announce them */
-.topbar__tag span + span::before {
-  content: ""; display: inline-block;
-  width: 2px; height: 0.95em; margin: 0 9px 0 7px; /* the word space adds a few px on the left, so both sides end up equal */
-  vertical-align: -0.1em;
-  background: var(--orange);
-}
-
+/* A row of words with thin orange bars between them, spread evenly across the row's width */
+.bar-row { display: flex; justify-content: space-between; align-items: center; }
+.bar-row__bar { flex: none; width: 2px; height: 0.95em; background: var(--orange); }
+/* the slogan spans exactly the width of the logo beneath it */
+.topbar__tag { width: calc(var(--brand-mark) + var(--brand-gap) + var(--brand-word)); margin: 0; color: var(--white); white-space: nowrap; }
 /* ---------- Header / navigation ---------- */
 .site-header {
   position: sticky; top: 0; z-index: 50;
@@ -219,9 +215,10 @@ ul, ol { margin: 0; padding: 0; }
   height: var(--header-h);
 }
 
-.brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; flex-shrink: 0; }
-.brand__mark { width: 60px; height: auto; }
-.brand__word { width: 150px; height: auto; }
+:root { --brand-mark: 60px; --brand-gap: 12px; --brand-word: 150px; }
+.brand { display: inline-flex; align-items: center; gap: var(--brand-gap); text-decoration: none; flex-shrink: 0; }
+.brand__mark { width: var(--brand-mark); height: auto; }
+.brand__word { width: var(--brand-word); height: auto; }
 
 .nav { display: flex; align-items: center; gap: 36px; }
 .nav__list { display: flex; align-items: center; gap: 8px; list-style: none; }
@@ -287,7 +284,7 @@ ul, ol { margin: 0; padding: 0; }
   position: absolute; inset: 0;
   width: 100%; height: 100%; object-fit: cover;
   opacity: 0;
-  transition: opacity 3000ms cubic-bezier(.45, 0, .55, 1); /* slow, gentle dissolve; keep shorter than data-interval */
+  transition: opacity 4500ms cubic-bezier(.45, 0, .55, 1); /* slow, gentle dissolve; keep shorter than data-interval */
 }
 .hero__slide.is-prev { opacity: 1; z-index: 1; transition: none; }
 .hero__slide.is-active { opacity: 1; z-index: 2; }
@@ -333,13 +330,13 @@ ul, ol { margin: 0; padding: 0; }
 /* negative margins centre the mark on the text line without making the row taller */
 .hero__mark { display: block; width: 33px; height: 32px; margin-block: -5px; }
 /* The label for the photo on screen lights up, with an orange marker on the rule above it, like a slide indicator */
-.hero__sectors li { position: relative; transition: color 1500ms ease-in-out; }
+.hero__sectors li { position: relative; transition: color 2000ms ease-in-out; }
 .hero__sectors li.is-current { color: var(--white); }
 .hero__sectors li::before {
   content: ""; position: absolute; left: 0; right: 0; top: -20px; height: 3px; /* centred on the 1px rule */
   background: var(--orange);
   transform: scaleX(0); transform-origin: left;
-  transition: transform 1500ms ease-in-out;
+  transition: transform 2000ms ease-in-out;
 }
 .hero__sectors li.is-current::before { transform: scaleX(1); }
 
@@ -705,8 +702,7 @@ ul, ol { margin: 0; padding: 0; }
   body { font-size: 1.0625rem; }
   .topbar__tag { display: none; } /* phones: just the email and phone */
   .topbar__list { gap: 18px; font-size: 0.85rem; }
-  .brand__mark { width: 50px; }
-  .brand__word { width: 124px; }
+  :root { --brand-mark: 50px; --brand-word: 124px; }
   .hero { min-height: 0; }
   .hero__content { padding-top: 120px; }
   .hero__foot { flex-direction: column; }
@@ -738,10 +734,24 @@ ul, ol { margin: 0; padding: 0; }
 .section--navy .mark-story__key li { color: var(--white); }
 .jump { margin-bottom: clamp(56px, 7vw, 96px); }
 
+/* ---------- Brand band (between the partners strip and "three disciplines") ---------- */
+.promise { background: var(--navy); color: var(--white); padding-block: clamp(26px, 3.2vw, 38px); }
+.promise__line {
+  margin: 0;
+  font-family: var(--font-head); font-weight: 600;
+  font-size: clamp(1rem, 1.55vw, 1.3rem); letter-spacing: -0.01em;
+}
+.promise__line .bar-row__bar { width: 3px; height: 1.3em; }
+@media (max-width: 760px) {
+  /* phones and small tablets: one phrase per line, each with an orange marker */
+  .promise__line { flex-direction: column; align-items: flex-start; gap: 10px; }
+  .promise__line .bar-row__bar { display: none; }
+  .promise__line span:not(.bar-row__bar) { border-left: 3px solid var(--orange); padding-left: 12px; }
+}
+
 /* ---------- Trusted partners (auto-scrolling logo strip) ---------- */
 .partners {
   padding-block: clamp(36px, 5vw, 56px);
-  border-bottom: 1px solid var(--navy-100);
 }
 .partners__inner {
   display: grid;
