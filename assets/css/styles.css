@@ -197,7 +197,14 @@ ul, ol { margin: 0; padding: 0; }
 .topbar__list { display: flex; gap: 28px; list-style: none; }
 .topbar a { text-decoration: none; color: var(--navy-100); white-space: nowrap; }
 .topbar a:hover { color: var(--white); }
-.topbar__tag { margin: 0; color: var(--navy-300); }
+.topbar__tag { margin: 0; color: var(--white); white-space: nowrap; }
+/* orange bars between the three words, drawn rather than typed so screen readers don't announce them */
+.topbar__tag span + span::before {
+  content: ""; display: inline-block;
+  width: 2px; height: 0.95em; margin: 0 9px 0 7px; /* the word space adds a few px on the left, so both sides end up equal */
+  vertical-align: -0.1em;
+  background: var(--orange);
+}
 
 /* ---------- Header / navigation ---------- */
 .site-header {
@@ -280,7 +287,7 @@ ul, ol { margin: 0; padding: 0; }
   position: absolute; inset: 0;
   width: 100%; height: 100%; object-fit: cover;
   opacity: 0;
-  transition: opacity 2000ms cubic-bezier(.45, 0, .55, 1); /* slow, gentle dissolve */
+  transition: opacity 3000ms cubic-bezier(.45, 0, .55, 1); /* slow, gentle dissolve; keep shorter than data-interval */
 }
 .hero__slide.is-prev { opacity: 1; z-index: 1; transition: none; }
 .hero__slide.is-active { opacity: 1; z-index: 2; }
@@ -326,13 +333,13 @@ ul, ol { margin: 0; padding: 0; }
 /* negative margins centre the mark on the text line without making the row taller */
 .hero__mark { display: block; width: 33px; height: 32px; margin-block: -5px; }
 /* The label for the photo on screen lights up, with an orange marker on the rule above it, like a slide indicator */
-.hero__sectors li { position: relative; transition: color 1000ms ease-in-out; }
+.hero__sectors li { position: relative; transition: color 1500ms ease-in-out; }
 .hero__sectors li.is-current { color: var(--white); }
 .hero__sectors li::before {
   content: ""; position: absolute; left: 0; right: 0; top: -20px; height: 3px; /* centred on the 1px rule */
   background: var(--orange);
   transform: scaleX(0); transform-origin: left;
-  transition: transform 1000ms ease-in-out;
+  transition: transform 1500ms ease-in-out;
 }
 .hero__sectors li.is-current::before { transform: scaleX(1); }
 
@@ -638,7 +645,6 @@ ul, ol { margin: 0; padding: 0; }
 
 @media (max-width: 960px) {
   :root { --header-h: 72px; }
-  .topbar__tag { display: none; } /* tablets and phones: just the email and phone */
   .tabs__list {
     display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 8px;
     border-bottom: 0; margin-bottom: 36px;
@@ -697,6 +703,7 @@ ul, ol { margin: 0; padding: 0; }
 
 @media (max-width: 680px) {
   body { font-size: 1.0625rem; }
+  .topbar__tag { display: none; } /* phones: just the email and phone */
   .topbar__list { gap: 18px; font-size: 0.85rem; }
   .brand__mark { width: 50px; }
   .brand__word { width: 124px; }
