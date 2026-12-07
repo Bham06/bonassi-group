@@ -12,7 +12,7 @@
 
   /* Hero intro: end the entrance animation after it has had time to play */
   var hero = document.querySelector(".hero");
-  if (hero) setTimeout(function () { hero.classList.add("is-settled"); }, 1600);
+  if (hero) setTimeout(function () { hero.classList.add("is-settled"); }, 3400);
 
   /* Hero background slideshow: crossfade to the next discipline photo every few seconds,
      and light up the matching label in the row beneath. Still photo for reduced motion. */

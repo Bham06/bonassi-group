@@ -58,6 +58,7 @@
   --gutter: clamp(20px, 5vw, 48px);
   --section: clamp(72px, 10vw, 128px);
   --header-h: 92px;
+  --topbar-h: 40px;
 
   /* The 30° roof-line cut taken from the hexagon edges of the logo */
   --cut: 28px;
@@ -192,7 +193,7 @@ ul, ol { margin: 0; padding: 0; }
 }
 .topbar__inner {
   display: flex; justify-content: space-between; align-items: center; gap: 16px;
-  min-height: 40px;
+  min-height: var(--topbar-h);
 }
 .topbar__list { display: flex; gap: 28px; list-style: none; }
 .topbar a { text-decoration: none; color: var(--navy-100); white-space: nowrap; }
@@ -272,7 +273,9 @@ ul, ol { margin: 0; padding: 0; }
 /* ---------- Hero ---------- */
 .hero {
   position: relative;
-  min-height: min(88vh, 860px);
+  /* fill exactly the rest of the window below the top strip and header, whatever the screen */
+  min-height: calc(100vh - var(--topbar-h) - var(--header-h));
+  min-height: calc(100svh - var(--topbar-h) - var(--header-h));
   display: flex; align-items: flex-end;
   color: var(--white);
   background: var(--navy);
@@ -299,26 +302,27 @@ ul, ol { margin: 0; padding: 0; }
     linear-gradient(90deg, rgba(0,34,68,.94) 0%, rgba(0,34,68,.78) 38%, rgba(0,34,68,.35) 72%, rgba(0,34,68,.25) 100%),
     linear-gradient(0deg, rgba(0,23,47,.85) 0%, rgba(0,23,47,0) 45%);
 }
-.hero__content { position: relative; width: 100%; padding-top: 96px; padding-bottom: 40px; }
+.hero__content { position: relative; width: 100%; padding-top: clamp(24px, 6vh, 96px); padding-bottom: clamp(20px, 4vh, 40px); }
 .hero__title {
   font-family: var(--font-head);
   font-weight: 800;
-  font-size: clamp(2.85rem, 6.8vw, 6rem);
+  font-size: clamp(2.85rem, min(6.8vw, 10vh), 6rem);
   letter-spacing: -0.05em;
   line-height: 0.92;
   color: var(--white);
-  margin-bottom: 36px;
+  margin-bottom: clamp(16px, 3.5vh, 36px);
 }
 .hero__line { display: block; }
 .hero__lead {
-  max-width: 34ch;
+  max-width: 48ch;
+  font-size: clamp(1.1rem, min(1.9vw, 2.9vh), 1.5rem);
   color: rgba(255,255,255,.9);
-  margin-bottom: 36px;
+  margin-bottom: clamp(16px, 3.5vh, 36px);
 }
 .hero__actions { display: flex; flex-wrap: wrap; gap: 14px; }
 .hero__foot {
   display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px;
-  margin-top: clamp(48px, 8vw, 96px);
+  margin-top: clamp(24px, 5vh, 96px);
   padding-top: 18px;
   border-top: 1px solid rgba(255,255,255,.35);
   font-family: var(--font-head);
@@ -342,14 +346,14 @@ ul, ol { margin: 0; padding: 0; }
 
 /* One orchestrated load moment: the statement assembles line by line. */
 @media (prefers-reduced-motion: no-preference) {
-  .hero__line { animation: rise 700ms cubic-bezier(.2,.7,.2,1) both; }
-  .hero__line:nth-child(1) { animation-delay: 80ms; }
-  .hero__line:nth-child(2) { animation-delay: 240ms; }
-  .hero__line:nth-child(3) { animation-delay: 400ms; }
-  .hero__line .dot { display: inline-block; animation: pop 380ms cubic-bezier(.3,1.6,.5,1) both; }
-  .hero__line:nth-child(1) .dot { animation-delay: 700ms; }
-  .hero__line:nth-child(2) .dot { animation-delay: 820ms; }
-  .hero__line:nth-child(3) .dot { animation-delay: 940ms; }
+  .hero__line { animation: rise 1400ms cubic-bezier(.2,.7,.2,1) both; }
+  .hero__line:nth-child(1) { animation-delay: 200ms; }
+  .hero__line:nth-child(2) { animation-delay: 650ms; }
+  .hero__line:nth-child(3) { animation-delay: 1100ms; }
+  .hero__line .dot { display: inline-block; animation: pop 650ms cubic-bezier(.3,1.6,.5,1) both; }
+  .hero__line:nth-child(1) .dot { animation-delay: 1500ms; }
+  .hero__line:nth-child(2) .dot { animation-delay: 1950ms; }
+  .hero__line:nth-child(3) .dot { animation-delay: 2400ms; }
 }
 /* "from" keyframes + fill "both": hidden only while the animation runs, never if it doesn't */
 /* Safety net: main.js adds .is-settled after the sequence, so the headline can never stay hidden */
