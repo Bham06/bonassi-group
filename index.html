@@ -102,29 +102,22 @@
     </section>
 
     <!-- Trusted partners: auto-scrolling logo strip.
-         TODO: replace each placeholder with a real logo, e.g.
-         <li class="marquee__item"><img src="assets/img/partners/name.svg" alt="Company name" height="48"></li>
+         TODO: replace each placeholder <li> with a real partner, like this:
+         <li class="marquee__item"><a class="partner" href="https://www.company.com" target="_blank" rel="noopener" aria-label="Company name (opens in a new tab)"><img src="assets/img/partners/company.svg" alt="" height="48"></a></li>
          List each partner once; main.js duplicates the list for the seamless loop. -->
     <section class="partners" aria-labelledby="partners-title">
       <div class="wrap partners__inner">
-        <div class="partners__head">
-          <h2 class="partners__title" id="partners-title">our trusted partners<span class="dot">.</span></h2>
-          <button class="marquee__toggle" type="button" aria-controls="partners-marquee" hidden>
-            <svg class="icon-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 3h3v10H4zM9 3h3v10H9z" fill="currentColor"/></svg>
-            <svg class="icon-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3l8 5-8 5z" fill="currentColor"/></svg>
-            <span class="marquee__toggle-label">Pause</span>
-          </button>
-        </div>
-        <div class="marquee" id="partners-marquee" data-marquee>
+        <h2 class="partners__title" id="partners-title">our trusted partners<span class="dot">.</span></h2>
+        <div class="marquee" data-marquee>
           <ul class="marquee__track">
-              <li class="marquee__item"><span class="partner-placeholder">Partner logo</span></li>
-              <li class="marquee__item"><span class="partner-placeholder">Partner logo</span></li>
-              <li class="marquee__item"><span class="partner-placeholder">Partner logo</span></li>
-              <li class="marquee__item"><span class="partner-placeholder">Partner logo</span></li>
-              <li class="marquee__item"><span class="partner-placeholder">Partner logo</span></li>
-              <li class="marquee__item"><span class="partner-placeholder">Partner logo</span></li>
-              <li class="marquee__item"><span class="partner-placeholder">Partner logo</span></li>
-              <li class="marquee__item"><span class="partner-placeholder">Partner logo</span></li>
+            <li class="marquee__item"><span class="partner partner--placeholder">Partner logo</span></li>
+            <li class="marquee__item"><span class="partner partner--placeholder">Partner logo</span></li>
+            <li class="marquee__item"><span class="partner partner--placeholder">Partner logo</span></li>
+            <li class="marquee__item"><span class="partner partner--placeholder">Partner logo</span></li>
+            <li class="marquee__item"><span class="partner partner--placeholder">Partner logo</span></li>
+            <li class="marquee__item"><span class="partner partner--placeholder">Partner logo</span></li>
+            <li class="marquee__item"><span class="partner partner--placeholder">Partner logo</span></li>
+            <li class="marquee__item"><span class="partner partner--placeholder">Partner logo</span></li>
           </ul>
         </div>
       </div>

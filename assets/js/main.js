@@ -162,12 +162,11 @@
     });
   }
 
-  /* Partner logo strip: duplicate the list once for a seamless loop,
-     scroll at a steady speed, and offer a pause button (WCAG 2.2.2). */
+  /* Partner logo strip: duplicate the list once for a seamless loop and
+     scroll at a steady speed. Hover or keyboard focus pauses it (CSS). */
   var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   document.querySelectorAll("[data-marquee]").forEach(function (marquee) {
     var track = marquee.querySelector(".marquee__track");
-    var section = marquee.closest(".partners") || marquee.parentNode;
     var originals = Array.prototype.slice.call(track.children);
     if (!originals.length) return;
     originals.forEach(function (item) {
@@ -179,24 +178,11 @@
     });
     function setSpeed() {
       var oneSet = track.scrollWidth / 2;
-      track.style.setProperty("--marquee-duration", Math.max(20, oneSet / 45) + "s"); // ~45px per second
+      track.style.setProperty("--marquee-duration", Math.max(28, oneSet / 32) + "s"); // ~32px per second
     }
     setSpeed();
     window.addEventListener("load", setSpeed);
-    if (reduceMotion) return;
-    marquee.classList.add("is-ready");
-
-    var toggleBtn = section.querySelector(".marquee__toggle");
-    if (toggleBtn) {
-      var label = toggleBtn.querySelector(".marquee__toggle-label");
-      toggleBtn.hidden = false;
-      toggleBtn.addEventListener("click", function () {
-        var paused = section.classList.toggle("is-paused");
-        label.textContent = paused ? "Play" : "Pause";
-        toggleBtn.setAttribute("aria-label", paused ? "Play partner logos" : "Pause partner logos");
-      });
-      toggleBtn.setAttribute("aria-label", "Pause partner logos");
-    }
+    if (!reduceMotion) marquee.classList.add("is-ready");
   });
 
   /* Current year in footer */
