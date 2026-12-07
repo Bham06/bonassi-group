@@ -14,6 +14,35 @@
   var hero = document.querySelector(".hero");
   if (hero) setTimeout(function () { hero.classList.add("is-settled"); }, 1600);
 
+  /* Hero background slideshow: crossfade to the next discipline photo every few seconds,
+     and light up the matching label in the row beneath. Still photo for reduced motion. */
+  var show = document.querySelector("[data-slideshow]");
+  if (show) {
+    var slides = Array.prototype.slice.call(show.querySelectorAll(".hero__slide"));
+    var labels = Array.prototype.slice.call(document.querySelectorAll(".hero__sectors li"));
+    var stillOnly = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var current = 0, timer = null;
+    var interval = parseInt(show.getAttribute("data-interval"), 10) || 2000;
+    var advance = function () {
+      var next = (current + 1) % slides.length;
+      var img = slides[next];
+      if (!img.complete || !img.naturalWidth) return; // not downloaded yet: keep this photo, try on the next tick
+      slides.forEach(function (s) { s.classList.remove("is-prev"); });
+      slides[current].classList.remove("is-active");
+      slides[current].classList.add("is-prev");
+      img.classList.add("is-active");
+      labels.forEach(function (l, i) { l.classList.toggle("is-current", i === next); });
+      current = next;
+    };
+    var start = function () { if (!timer) timer = setInterval(advance, interval); };
+    var stop = function () { clearInterval(timer); timer = null; };
+    if (slides.length > 1 && !stillOnly) {
+      start();
+      // don't run (or download) in a background tab
+      document.addEventListener("visibilitychange", function () { if (document.hidden) stop(); else start(); });
+    }
+  }
+
   /* Mobile navigation */
   var toggle = document.querySelector(".nav-toggle");
   var nav = document.getElementById("site-nav");

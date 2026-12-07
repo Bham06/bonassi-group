@@ -272,11 +272,23 @@ ul, ol { margin: 0; padding: 0; }
   background: var(--navy);
   overflow: hidden;
 }
-.hero__media { position: absolute; inset: 0; }
-.hero__media img { width: 100%; height: 100%; object-fit: cover; object-position: 62% 35%; }
+.hero__media { position: absolute; inset: 0; z-index: 0; } /* keeps the layered slides behind the hero text */
+/* Slides stack; the incoming one fades in on top of the outgoing one, so there's never a gap between photos */
+.hero__slide {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%; object-fit: cover;
+  opacity: 0;
+  transition: opacity 900ms ease;
+}
+.hero__slide.is-prev { opacity: 1; z-index: 1; transition: none; }
+.hero__slide.is-active { opacity: 1; z-index: 2; }
+.hero__slide--oil-gas { object-position: 62% 35%; }
+.hero__slide--civil { object-position: 55% 50%; }
+.hero__slide--petro { object-position: 55% 60%; }
+.hero__slide--rope { object-position: 62% 70%; }
 .hero__media::after {
   content: "";
-  position: absolute; inset: 0;
+  position: absolute; inset: 0; z-index: 3;
   background:
     linear-gradient(90deg, rgba(0,34,68,.94) 0%, rgba(0,34,68,.78) 38%, rgba(0,34,68,.35) 72%, rgba(0,34,68,.25) 100%),
     linear-gradient(0deg, rgba(0,23,47,.85) 0%, rgba(0,23,47,0) 45%);
@@ -285,7 +297,7 @@ ul, ol { margin: 0; padding: 0; }
 .hero__title {
   font-family: var(--font-head);
   font-weight: 800;
-  font-size: clamp(3.4rem, 10vw, 8.25rem);
+  font-size: clamp(2.85rem, 6.8vw, 6rem);
   letter-spacing: -0.05em;
   line-height: 0.92;
   color: var(--white);
@@ -309,6 +321,16 @@ ul, ol { margin: 0; padding: 0; }
   color: rgba(255,255,255,.78);
 }
 .hero__sectors { display: flex; flex-wrap: wrap; gap: 8px 36px; list-style: none; }
+/* The label for the photo on screen lights up, with an orange marker on the rule above it, like a slide indicator */
+.hero__sectors li { position: relative; transition: color 400ms ease; }
+.hero__sectors li.is-current { color: var(--white); }
+.hero__sectors li::before {
+  content: ""; position: absolute; left: 0; right: 0; top: -20px; height: 3px; /* centred on the 1px rule */
+  background: var(--orange);
+  transform: scaleX(0); transform-origin: left;
+  transition: transform 400ms ease;
+}
+.hero__sectors li.is-current::before { transform: scaleX(1); }
 
 /* One orchestrated load moment: the statement assembles line by line. */
 @media (prefers-reduced-motion: no-preference) {
@@ -678,6 +700,7 @@ ul, ol { margin: 0; padding: 0; }
   .hero { min-height: 0; }
   .hero__content { padding-top: 120px; }
   .hero__foot { flex-direction: column; }
+  .hero__sectors li::before { display: none; }
   .service-list { grid-template-columns: 1fr; }
   .discipline .service-list li:nth-child(2) { border-top-color: var(--navy-200); }
   .sector { display: flex; gap: 0; }

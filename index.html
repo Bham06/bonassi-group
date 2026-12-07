@@ -77,8 +77,13 @@
 
     <!-- Hero: the brand statement from the identity guide -->
     <section class="hero" aria-labelledby="hero-title">
-      <div class="hero__media">
-        <img src="assets/img/hero-offshore.jpg" alt="" width="2200" height="1237" fetchpriority="high">
+      <!-- Background slideshow: one photo per discipline, crossfading every data-interval milliseconds.
+           The slides line up with the labels in .hero__sectors below, which light up in step. -->
+      <div class="hero__media" data-slideshow data-interval="2000">
+        <img class="hero__slide hero__slide--oil-gas is-active" src="assets/img/hero-offshore.jpg" alt="" width="2200" height="1237" fetchpriority="high">
+        <img class="hero__slide hero__slide--civil" src="assets/img/hero-civil.jpg" alt="" width="2200" height="1294" fetchpriority="low">
+        <img class="hero__slide hero__slide--petro" src="assets/img/hero-petrochemical.jpg" alt="" width="2200" height="1294" fetchpriority="low">
+        <img class="hero__slide hero__slide--rope" src="assets/img/hero-rope-access.jpg" alt="" width="2200" height="1294" fetchpriority="low">
       </div>
       <div class="wrap hero__content">
         <h1 class="hero__title" id="hero-title">
@@ -93,7 +98,7 @@
         </div>
         <div class="hero__foot">
           <ul class="hero__sectors">
-            <li>Oil &amp; gas</li>
+            <li class="is-current">Oil &amp; gas</li>
             <li>Civil engineering</li>
             <li>Petrochemicals</li>
             <li>Rope access</li>
@@ -354,11 +359,10 @@
       </nav>
       <div>
         <h2 class="footer__title">Contact</h2>
-        <!-- TODO: add head office address -->
         <ul class="footer__links">
           <li><a href="mailto:info@bonassigroup.com">info@bonassigroup.com</a></li>
           <li><a href="tel:+2347038589258">+234 703 858 9258</a></li>
-          <li>Head office address</li>
+          <li>Bonassi Building, Refinery Road,<br>Alesa, Eleme, Port Harcourt,<br>Rivers State, Nigeria</li>
         </ul>
       </div>
     </div>
