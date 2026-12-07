@@ -15,7 +15,7 @@
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
   <link rel="preload" href="assets/fonts/Montserrat-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/styles.css?v=19a82cba">
+  <link rel="stylesheet" href="assets/css/styles.css?v=160cd2d8">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -61,10 +61,9 @@
             </button>
             <ul class="dropdown" id="menu-services">
               <li><a href="services.html">All services</a></li>
-              <li><a href="services.html#oil-gas">Oil &amp; gas</a></li>
-              <li><a href="services.html#civil">Civil engineering</a></li>
-              <li><a href="services.html#petrochemical">Petrochemicals</a></li>
-              <li><a href="services.html#support">Support services</a></li>
+              <li><a href="services.html#inspection">Inspection &amp; testing</a></li>
+              <li><a href="services.html#maintenance">Maintenance &amp; repair</a></li>
+              <li><a href="services.html#access-civil">Access &amp; civil works</a></li>
             </ul>
           </li>
           <li class="nav__item"><a class="nav__link" href="contact.html">Contact</a></li>
@@ -78,13 +77,13 @@
 
     <!-- Hero: the brand statement from the identity guide -->
     <section class="hero" aria-labelledby="hero-title">
-      <!-- Background slideshow: one photo per service, crossfading every data-interval milliseconds.
-           The slides line up, in order, with the services listed in .hero__services below, which light up in step.
+      <!-- Background slideshow: one photo per service, in the same order as the services strip below.
+           main.js shows the photo of whichever service is at the front of the strip, and highlights it.
            Only the first photo loads with the page; main.js loads each of the others (data-src) just before it's needed. -->
-      <div class="hero__media" data-slideshow data-interval="5500">
+      <div class="hero__media" data-slideshow>
         <img class="hero__slide hero__slide--ndt is-active" src="assets/img/hero-ndt.jpg" alt="" width="2000" height="1125" fetchpriority="high">
         <img class="hero__slide hero__slide--adv-ndt" data-src="assets/img/hero-advanced-ndt.jpg" alt="" width="2000" height="1177">
-        <img class="hero__slide hero__slide--boro" data-src="assets/img/hero-borescoping.jpg" alt="" width="2000" height="1176">
+        <img class="hero__slide hero__slide--boro" data-src="assets/img/hero-borescoping.jpg" alt="" width="1600" height="855">
         <img class="hero__slide hero__slide--rope" data-src="assets/img/hero-rope-access.jpg" alt="" width="2200" height="1294">
         <img class="hero__slide hero__slide--blast" data-src="assets/img/hero-blasting-painting.jpg" alt="" width="2000" height="1177">
         <img class="hero__slide hero__slide--facility" data-src="assets/img/hero-offshore.jpg" alt="" width="2200" height="1237">
@@ -109,7 +108,7 @@
         <div class="hero__foot">
           <!-- Services strip: scrolls like the partners strip (main.js duplicates the list for the loop).
                The service matching the photo on screen is highlighted. -->
-          <div class="marquee marquee--services" data-marquee>
+          <div class="marquee marquee--services" data-marquee data-speed="20">
             <ul class="marquee__track hero__services" aria-label="Our services">
               <li class="marquee__item is-current"><span class="hero__service">Non-destructive testing</span></li>
               <li class="marquee__item"><span class="hero__service">Advanced NDT</span></li>
@@ -179,7 +178,7 @@
             <div class="sector__body">
               <h3 class="h3">Oil &amp; gas</h3>
               <p>Inspection, maintenance, fabrication and pipeline support for onshore and offshore facilities, planned and carried out safely and on schedule.</p>
-              <a class="text-link" href="services.html#oil-gas">Oil &amp; gas services</a>
+              <a class="text-link" href="services.html">View our services</a>
             </div>
           </article>
           <article class="sector sector--civil">
@@ -189,7 +188,7 @@
             <div class="sector__body">
               <h3 class="h3">Civil engineering</h3>
               <p>Earthworks, foundations, structures, roads and drainage for industrial sites, built to specification and handed over on time.</p>
-              <a class="text-link" href="services.html#civil">Civil engineering services</a>
+              <a class="text-link" href="services.html">View our services</a>
             </div>
           </article>
           <article class="sector sector--petro">
@@ -199,7 +198,7 @@
             <div class="sector__body">
               <h3 class="h3">Petrochemicals</h3>
               <p>Plant maintenance, turnaround support, piping and process equipment servicing that keeps production running.</p>
-              <a class="text-link" href="services.html#petrochemical">Petrochemical services</a>
+              <a class="text-link" href="services.html">View our services</a>
             </div>
           </article>
         </div>
@@ -227,81 +226,64 @@
       <div class="wrap">
         <div class="section-head">
           <h2 class="statement" id="services-title">what we do<span class="dot">.</span></h2>
-          <p class="section-head__intro">Choose a discipline to see the services we offer in it.</p>
+          <p class="section-head__intro">Our twelve services, in three areas. Choose one to see what it covers.</p>
         </div>
 
         <div class="tabs" data-tabs>
-          <div class="tabs__list" role="tablist" aria-label="Service disciplines">
-            <button class="tabs__tab" role="tab" id="tab-oil" aria-controls="panel-oil" aria-selected="true">Oil &amp; gas</button>
-            <button class="tabs__tab" role="tab" id="tab-civil" aria-controls="panel-civil" aria-selected="false" tabindex="-1">Civil engineering</button>
-            <button class="tabs__tab" role="tab" id="tab-petro" aria-controls="panel-petro" aria-selected="false" tabindex="-1">Petrochemicals</button>
-            <button class="tabs__tab" role="tab" id="tab-support" aria-controls="panel-support" aria-selected="false" tabindex="-1">Support services</button>
+          <div class="tabs__list" role="tablist" aria-label="Service areas">
+            <button class="tabs__tab" role="tab" id="tab-inspection" aria-controls="panel-inspection" aria-selected="true">Inspection &amp; testing</button>
+            <button class="tabs__tab" role="tab" id="tab-maintenance" aria-controls="panel-maintenance" aria-selected="false" tabindex="-1">Maintenance &amp; repair</button>
+            <button class="tabs__tab" role="tab" id="tab-access-civil" aria-controls="panel-access-civil" aria-selected="false" tabindex="-1">Access &amp; civil works</button>
           </div>
 
-          <div class="tabs__panel" role="tabpanel" id="panel-oil" aria-labelledby="tab-oil" tabindex="0">
+          <div class="tabs__panel" role="tabpanel" id="panel-inspection" aria-labelledby="tab-inspection" tabindex="0">
             <div class="tabs__aside">
-              <img src="assets/img/sector-oil-gas.svg" alt="" width="180" height="176">
-              <p>Support for onshore and offshore facilities across their working life.</p>
+              <img class="tabs__photo" src="assets/img/services/ndt.jpg" alt="" width="800" height="600" loading="lazy">
+              <p>Finding faults early, before they turn into failures.</p>
             </div>
             <div>
               <ul class="service-list">
-                <li><h3 class="h3">Inspection &amp; asset integrity</h3><p>Planned inspection of equipment, pipework and structures to keep assets safe and in service.</p></li>
-                <li><h3 class="h3">Maintenance &amp; repairs</h3><p>Routine, corrective and shutdown maintenance on onshore and offshore facilities.</p></li>
-                <li><h3 class="h3">Fabrication &amp; installation</h3><p>Mechanical fabrication, piping and installation, from workshop to site.</p></li>
-                <li><h3 class="h3">Pipeline services</h3><p>Construction support, repair and integrity work on pipelines and flowlines.</p></li>
+                <li><h3 class="h3">Non-destructive testing</h3><p>Testing welds, pipework, vessels and structures for defects without damaging them.</p></li>
+                <li><h3 class="h3">Advanced NDT</h3><p>Advanced methods that find and size hidden defects more precisely, for critical welds and equipment.</p></li>
+                <li><h3 class="h3">Borescoping</h3><p>A camera on a thin probe to look inside engines, turbines, pipes and vessels without taking them apart.</p></li>
+                <li><h3 class="h3">Centrifugal pumps inspection</h3><p>Condition checks on centrifugal pumps to catch wear, vibration and leaks before they cause downtime.</p></li>
+                <li><h3 class="h3">Valves inspection &amp; calibration</h3><p>Inspecting, testing and calibrating valves so they open, close and seal as they should.</p></li>
               </ul>
-              <p class="tabs__more"><a class="text-link" href="services.html#oil-gas">See all oil &amp; gas services</a></p>
+              <p class="tabs__more"><a class="text-link" href="services.html#inspection">See inspection &amp; testing on our services page</a></p>
             </div>
           </div>
 
-          <div class="tabs__panel" role="tabpanel" id="panel-civil" aria-labelledby="tab-civil" tabindex="0" hidden>
+          <div class="tabs__panel" role="tabpanel" id="panel-maintenance" aria-labelledby="tab-maintenance" tabindex="0" hidden>
             <div class="tabs__aside">
-              <img src="assets/img/sector-civil.svg" alt="" width="180" height="176">
-              <p>The civil works that industrial sites are built on.</p>
+              <img class="tabs__photo" src="assets/img/services/welding.jpg" alt="" width="800" height="600" loading="lazy">
+              <p>Keeping plant and facilities safe, sound and running.</p>
             </div>
             <div>
               <ul class="service-list">
-                <li><h3 class="h3">Site preparation &amp; earthworks</h3><p>Clearing, grading and ground preparation ready for construction.</p></li>
-                <li><h3 class="h3">Foundations &amp; structures</h3><p>Concrete and steel works, from equipment bases to buildings.</p></li>
-                <li><h3 class="h3">Roads, drainage &amp; access</h3><p>Access roads, hardstanding and drainage for operating sites.</p></li>
-                <li><h3 class="h3">Industrial civil works</h3><p>Civil packages for plants, yards and facility upgrades.</p></li>
+                <li><h3 class="h3">Facility maintenance</h3><p>Planned and corrective maintenance for onshore and offshore facilities.</p></li>
+                <li><h3 class="h3">Welding &amp; fabrication</h3><p>Welding, fabrication and installation of pipework, steelwork and equipment.</p></li>
+                <li><h3 class="h3">Blasting &amp; painting</h3><p>Surface preparation and protective coatings that keep corrosion out.</p></li>
+                <li><h3 class="h3">Electrical &amp; instrumentation troubleshooting</h3><p>Tracing and fixing electrical and instrument faults to get equipment back in service.</p></li>
               </ul>
-              <p class="tabs__more"><a class="text-link" href="services.html#civil">See all civil engineering services</a></p>
+              <p class="tabs__more"><a class="text-link" href="services.html#maintenance">See maintenance &amp; repair on our services page</a></p>
             </div>
           </div>
 
-          <div class="tabs__panel" role="tabpanel" id="panel-petro" aria-labelledby="tab-petro" tabindex="0" hidden>
+          <div class="tabs__panel" role="tabpanel" id="panel-access-civil" aria-labelledby="tab-access-civil" tabindex="0" hidden>
             <div class="tabs__aside">
-              <img src="assets/img/sector-petrochemical.svg" alt="" width="180" height="176">
-              <p>Keeping process plants productive and compliant.</p>
+              <img class="tabs__photo" src="assets/img/services/rope-access.jpg" alt="" width="800" height="600" loading="lazy">
+              <p>Safe access at height, and the civil works sites are built on.</p>
             </div>
             <div>
               <ul class="service-list">
-                <li><h3 class="h3">Plant maintenance</h3><p>Planned and preventive maintenance that keeps production running.</p></li>
-                <li><h3 class="h3">Turnaround support</h3><p>Planning, people and execution for shutdowns and turnarounds.</p></li>
-                <li><h3 class="h3">Piping &amp; mechanical works</h3><p>Piping modifications, tie-ins and mechanical installation.</p></li>
-                <li><h3 class="h3">Process equipment servicing</h3><p>Servicing of pumps, valves, vessels and heat exchangers.</p></li>
+                <li><h3 class="h3">Rope access</h3><p>Trained teams that reach high and awkward places quickly and safely, without scaffolding.</p></li>
+                <li><h3 class="h3">Scaffolding</h3><p>Scaffolding erected, inspected and taken down to give safe access for work on site.</p></li>
+                <li><h3 class="h3">Civil engineering</h3><p>Earthworks, foundations, structures, roads and drainage for industrial sites.</p></li>
               </ul>
-              <p class="tabs__more"><a class="text-link" href="services.html#petrochemical">See all petrochemical services</a></p>
+              <p class="tabs__more"><a class="text-link" href="services.html#access-civil">See access &amp; civil works on our services page</a></p>
             </div>
           </div>
 
-          <div class="tabs__panel" role="tabpanel" id="panel-support" aria-labelledby="tab-support" tabindex="0" hidden>
-            <div class="tabs__aside">
-              <img src="assets/img/logo-mark.svg" alt="" width="180" height="176">
-              <p>Services that support all three disciplines.</p>
-            </div>
-            <div>
-              <ul class="service-list">
-                <li><h3 class="h3">Rope access</h3><p>Trained teams for inspection, repairs and coating at height, without scaffolding.</p></li>
-                <li><h3 class="h3">Procurement &amp; supply</h3><p>Sourcing and delivery of equipment, materials and spares.</p></li>
-                <li><h3 class="h3">Technical manpower</h3><p>Qualified engineers, technicians and supervisors when you need them.</p></li>
-                <li><h3 class="h3">Project management</h3><p>Planning, coordination and reporting from mobilisation to handover.</p></li>
-                <li><h3 class="h3">HSE support</h3><p>Health, safety and environmental planning built into every job.</p></li>
-              </ul>
-              <p class="tabs__more"><a class="text-link" href="services.html#support">See all support services</a></p>
-            </div>
-          </div>
         </div>
       </div>
     </section>
@@ -354,10 +336,9 @@
       <nav aria-label="Services">
         <h2 class="footer__title">Services</h2>
         <ul class="footer__links">
-          <li><a href="services.html#oil-gas">Oil &amp; gas</a></li>
-          <li><a href="services.html#civil">Civil engineering</a></li>
-          <li><a href="services.html#petrochemical">Petrochemicals</a></li>
-          <li><a href="services.html#support">Support services</a></li>
+          <li><a href="services.html#inspection">Inspection &amp; testing</a></li>
+          <li><a href="services.html#maintenance">Maintenance &amp; repair</a></li>
+          <li><a href="services.html#access-civil">Access &amp; civil works</a></li>
         </ul>
       </nav>
       <nav aria-label="Company">
@@ -384,6 +365,6 @@
     </div>
   </footer>
 
-  <script src="assets/js/main.js?v=ea4dc6e3" defer></script>
+  <script src="assets/js/main.js?v=e7187cb8" defer></script>
 </body>
 </html>

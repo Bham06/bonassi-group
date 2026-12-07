@@ -14,39 +14,52 @@
   var hero = document.querySelector(".hero");
   if (hero) setTimeout(function () { hero.classList.add("is-settled"); }, 3400);
 
-  /* Hero background slideshow: crossfade to the next service photo every few seconds and light up the
-     matching service in the list beneath. Photos after the first load one step ahead (data-src -> src).
-     Still photo for reduced motion. */
+  /* Hero background slideshow, led by the services strip beneath it: the photo always shows the service at the
+     front (left end) of the strip, and that service is highlighted. Photos after the first are fetched one step
+     ahead (data-src -> src). With reduced motion the strip and photo stay still. */
   var show = document.querySelector("[data-slideshow]");
-  if (show) {
+  var servicesStrip = document.querySelector(".marquee--services");
+  if (show && servicesStrip) {
     var slides = Array.prototype.slice.call(show.querySelectorAll(".hero__slide"));
+    var count = slides.length, current = 0, lastSwitch = 0, timer = null;
     var stillOnly = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    var current = 0, timer = null;
-    var interval = parseInt(show.getAttribute("data-interval"), 10) || 2000;
+    var fadeMs = function () { return (parseFloat(getComputedStyle(slides[0]).transitionDuration) || 0) * 1000; };
     var load = function (i) {
-      var img = slides[i % slides.length];
+      var img = slides[i % count];
       if (img.getAttribute("data-src") && !img.getAttribute("src")) img.setAttribute("src", img.getAttribute("data-src"));
     };
-    var advance = function () {
-      var next = (current + 1) % slides.length;
-      var img = slides[next];
-      load(next);
-      if (!img.complete || !img.naturalWidth) return; // not downloaded yet: keep this photo, try on the next tick
+    // The front service: the one at the strip's left end, until it has slid out past the edge (16px in, where
+    // the edge fade ends). The strip holds the list twice (for its loop), so item i is service i % count.
+    var frontService = function () {
+      var x = servicesStrip.getBoundingClientRect().left + 16;
+      var items = servicesStrip.querySelectorAll(".marquee__item");
+      for (var i = 0; i < items.length; i++) {
+        var r = items[i].getBoundingClientRect();
+        if (r.left <= x && r.right > x) return i % count;
+      }
+      return current;
+    };
+    var showService = function (k) {
+      if (k === current) return;
+      var img = slides[k];
+      load(k);
+      if (!img.complete || !img.naturalWidth) return;        // still downloading: try again on the next check
+      if (Date.now() - lastSwitch < fadeMs()) return;        // let the previous dissolve finish first
       slides.forEach(function (s) { s.classList.remove("is-prev"); });
       slides[current].classList.remove("is-active");
       slides[current].classList.add("is-prev");
       img.classList.add("is-active");
-      // the strip holds the list twice (for its loop), so item i shows service i % count
-      document.querySelectorAll(".hero__services .marquee__item").forEach(function (l, i) { l.classList.toggle("is-current", i % slides.length === next); });
-      current = next;
-      load(next + 1); // fetch the one after while this one is on screen
+      servicesStrip.querySelectorAll(".marquee__item").forEach(function (l, i) { l.classList.toggle("is-current", i % count === k); });
+      current = k;
+      lastSwitch = Date.now();
+      load(k + 1);                                            // fetch the next one while this one shows
     };
-    var start = function () { if (!timer) timer = setInterval(advance, interval); };
+    var check = function () { showService(frontService()); };
+    var start = function () { if (!timer) timer = setInterval(check, 250); };
     var stop = function () { clearInterval(timer); timer = null; };
-    if (slides.length > 1 && !stillOnly) {
+    if (count > 1 && !stillOnly) {
       load(1);
       start();
-      // don't run (or download) in a background tab
       document.addEventListener("visibilitychange", function () { if (document.hidden) stop(); else start(); });
     }
   }
@@ -199,8 +212,8 @@
     });
   }
 
-  /* Partner logo strip: duplicate the list once for a seamless loop and
-     scroll at a steady speed. Hovering a logo or tabbing to one pauses it (CSS). */
+  /* Sliding strips (partner logos, hero services): duplicate the list once for a seamless loop and
+     scroll at a steady speed (data-speed, px/s). Hovering an item, or tabbing to a logo, pauses it (CSS). */
   var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   document.querySelectorAll("[data-marquee]").forEach(function (marquee) {
     var track = marquee.querySelector(".marquee__track");
@@ -213,9 +226,10 @@
       clone.querySelectorAll("a, button").forEach(function (el) { el.tabIndex = -1; });
       track.appendChild(clone);
     });
+    var speed = parseFloat(marquee.getAttribute("data-speed")) || 32; // pixels per second
     function setSpeed() {
       var oneSet = track.scrollWidth / 2;
-      track.style.setProperty("--marquee-duration", Math.max(28, oneSet / 32) + "s"); // ~32px per second
+      track.style.setProperty("--marquee-duration", Math.max(28, oneSet / speed) + "s");
     }
     setSpeed();
     window.addEventListener("load", setSpeed);

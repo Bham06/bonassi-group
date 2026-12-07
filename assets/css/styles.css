@@ -295,7 +295,7 @@ ul, ol { margin: 0; padding: 0; }
 /* where each photo is anchored when the banner crops it */
 .hero__slide--ndt { object-position: 60% 30%; }
 .hero__slide--adv-ndt { object-position: 58% 25%; }
-.hero__slide--boro { object-position: 62% 45%; }
+.hero__slide--boro { object-position: 56% 50%; }
 .hero__slide--rope { object-position: 62% 70%; }
 .hero__slide--blast { object-position: 62% 50%; }
 .hero__slide--facility { object-position: 62% 35%; }
@@ -342,7 +342,11 @@ ul, ol { margin: 0; padding: 0; }
 }
 /* The services strip (a .marquee): one line that scrolls, with thin orange bars between the services.
    The service in the photo on screen lights up, with an orange underline that draws in. */
-.marquee--services { flex: 1; min-width: 0; padding-block: 6px; }
+.marquee--services {
+  flex: 1; min-width: 0; padding-block: 6px;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 14px, #000 86%, transparent 100%);
+          mask-image: linear-gradient(90deg, transparent 0, #000 14px, #000 86%, transparent 100%);
+}
 .hero__services { font-family: var(--font-body); font-size: 0.875rem; line-height: 1.3; }
 .marquee--services .marquee__item { display: flex; align-items: center; padding-right: 0; }
 .marquee--services .marquee__item::after {
@@ -493,6 +497,7 @@ ul, ol { margin: 0; padding: 0; }
 .tabs__panel[hidden] { display: none; }
 .tabs__aside img { width: 180px; margin-bottom: 24px; }
 .tabs__aside p { color: var(--ink-soft); font-size: 1rem; }
+.tabs__aside .tabs__photo { height: auto; aspect-ratio: 4 / 3; object-fit: cover; clip-path: polygon(0 0, calc(100% - 24px) 0, 100% 14px, 100% 100%, 0 100%); }
 
 .service-list {
   display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -591,18 +596,25 @@ ul, ol { margin: 0; padding: 0; }
 }
 .jump a:hover { box-shadow: inset 0 0 0 1.5px var(--navy); }
 
-.discipline {
-  display: grid; grid-template-columns: 340px minmax(0, 1fr);
-  gap: clamp(32px, 6vw, 96px);
-  padding-block: clamp(56px, 7vw, 96px);
+/* Services page: each service area has a heading column and a grid of photo cards */
+.service-group {
+  display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: clamp(32px, 6vw, 80px);
+  padding-block: clamp(48px, 6vw, 80px);
   border-top: 1px solid var(--navy-200);
 }
-.discipline:first-of-type { border-top: 0; padding-top: 0; }
-.discipline__aside { position: sticky; top: calc(var(--header-h) + 32px); align-self: start; }
-.discipline__aside img { width: 200px; margin-bottom: 28px; }
-.discipline__aside .statement { font-size: clamp(1.9rem, 2.8vw, 2.4rem); margin-bottom: 16px; }
-.discipline__aside p { color: var(--ink-soft); font-size: 1.05rem; }
-.discipline .service-list li:nth-child(-n+2) { border-top-color: var(--navy); }
+.service-group:first-of-type { border-top: 0; padding-top: 0; }
+.service-group__head { position: sticky; top: calc(var(--header-h) + 32px); align-self: start; }
+.service-group__head .statement { font-size: clamp(1.9rem, 2.8vw, 2.4rem); margin-bottom: 16px; }
+.service-group__head p { color: var(--ink-soft); font-size: 1.05rem; }
+.service-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 44px 32px; list-style: none; }
+.service-card { scroll-margin-top: calc(var(--header-h) + 24px); }
+.service-card img {
+  width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover;
+  clip-path: polygon(0 0, calc(100% - 32px) 0, 100% 18px, 100% 100%, 0 100%); /* the site's cut corner */
+  margin-bottom: 18px;
+}
+.service-card .h3 { font-size: 1.2rem; margin-bottom: 6px; }
+.service-card p { margin: 0; color: var(--ink-soft); }
 
 /* ---------- Contact ---------- */
 .contact-grid { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(40px, 7vw, 112px); }
@@ -666,6 +678,8 @@ ul, ol { margin: 0; padding: 0; }
   .footer__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .footer__brand { grid-column: 1 / -1; }
   .tabs__panel { grid-template-columns: 1fr; }
+  .service-group { grid-template-columns: 1fr; gap: 28px; }
+  .service-group__head { position: static; }
   .tabs__aside { display: flex; align-items: center; gap: 28px; }
   .tabs__aside img { width: 96px; margin: 0; }
   .tabs__more { grid-column: 1; }
@@ -722,11 +736,6 @@ ul, ol { margin: 0; padding: 0; }
   .split--reverse .split__media { order: 0; }
   .split__media--accent::after { left: 0; }
   .principles { grid-template-columns: 1fr; gap: 40px; }
-  .discipline { grid-template-columns: 1fr; }
-  .discipline__aside { position: static; display: grid; grid-template-columns: 96px 1fr; gap: 8px 24px; align-items: center; }
-  .discipline__aside img { width: 96px; margin: 0; grid-row: span 2; }
-  .discipline__aside .statement { margin: 0; }
-  .discipline__aside p { grid-column: 1 / -1; margin-top: 12px; }
 }
 
 @media (max-width: 680px) {
@@ -744,7 +753,6 @@ ul, ol { margin: 0; padding: 0; }
   .hero__mark { margin-block: 10px 0; }
   .marquee--services { flex: none; width: 100%; }
   .service-list { grid-template-columns: 1fr; }
-  .discipline .service-list li:nth-child(2) { border-top-color: var(--navy-200); }
   .sector { display: flex; gap: 0; }
   .sector__media { margin-bottom: 22px; }
   .sector__media img { aspect-ratio: 16 / 10; }
@@ -755,6 +763,7 @@ ul, ol { margin: 0; padding: 0; }
   .tabs__aside img { width: 64px; }
   .tabs__aside p { margin: 0; color: var(--ink); }
   .form { grid-template-columns: 1fr; }
+  .service-cards { grid-template-columns: 1fr; gap: 36px; }
   .footer__grid { grid-template-columns: 1fr 1fr; }
   .cta__inner { flex-direction: column; align-items: flex-start; }
 }
@@ -852,14 +861,6 @@ ul, ol { margin: 0; padding: 0; }
 
 @media (max-width: 960px) {
   .partners__inner { grid-template-columns: 1fr; }
-}
-
-/* Very narrow phones (320-400px): smaller sector graphic and heading on the services page, so long words like
-   "engineering." fit beside it */
-@media (max-width: 400px) {
-  .discipline__aside { grid-template-columns: 64px 1fr; gap: 8px 16px; }
-  .discipline__aside img { width: 64px; }
-  .discipline__aside .statement { font-size: 1.55rem; }
 }
 
 /* Reduced motion: no scrolling; show one set of logos, wrapped */
