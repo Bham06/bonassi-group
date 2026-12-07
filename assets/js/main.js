@@ -14,18 +14,24 @@
   var hero = document.querySelector(".hero");
   if (hero) setTimeout(function () { hero.classList.add("is-settled"); }, 3400);
 
-  /* Hero background slideshow: crossfade to the next discipline photo every few seconds,
-     and light up the matching label in the row beneath. Still photo for reduced motion. */
+  /* Hero background slideshow: crossfade to the next service photo every few seconds and light up the
+     matching service in the list beneath. Photos after the first load one step ahead (data-src -> src).
+     Still photo for reduced motion. */
   var show = document.querySelector("[data-slideshow]");
   if (show) {
     var slides = Array.prototype.slice.call(show.querySelectorAll(".hero__slide"));
-    var labels = Array.prototype.slice.call(document.querySelectorAll(".hero__sectors li"));
+    var labels = Array.prototype.slice.call(document.querySelectorAll(".hero__services li"));
     var stillOnly = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     var current = 0, timer = null;
     var interval = parseInt(show.getAttribute("data-interval"), 10) || 2000;
+    var load = function (i) {
+      var img = slides[i % slides.length];
+      if (img.getAttribute("data-src") && !img.getAttribute("src")) img.setAttribute("src", img.getAttribute("data-src"));
+    };
     var advance = function () {
       var next = (current + 1) % slides.length;
       var img = slides[next];
+      load(next);
       if (!img.complete || !img.naturalWidth) return; // not downloaded yet: keep this photo, try on the next tick
       slides.forEach(function (s) { s.classList.remove("is-prev"); });
       slides[current].classList.remove("is-active");
@@ -33,10 +39,12 @@
       img.classList.add("is-active");
       labels.forEach(function (l, i) { l.classList.toggle("is-current", i === next); });
       current = next;
+      load(next + 1); // fetch the one after while this one is on screen
     };
     var start = function () { if (!timer) timer = setInterval(advance, interval); };
     var stop = function () { clearInterval(timer); timer = null; };
     if (slides.length > 1 && !stillOnly) {
+      load(1);
       start();
       // don't run (or download) in a background tab
       document.addEventListener("visibilitychange", function () { if (document.hidden) stop(); else start(); });

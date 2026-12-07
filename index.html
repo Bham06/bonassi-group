@@ -24,8 +24,8 @@
     <div class="wrap topbar__inner">
       <p class="topbar__tag bar-row"><span>Efficient</span> <span class="bar-row__bar" aria-hidden="true"></span> <span>Consistent</span> <span class="bar-row__bar" aria-hidden="true"></span> <span>Safe</span></p>
       <ul class="topbar__list">
-        <li><a href="mailto:info@bonassigroup.com">info@bonassigroup.com</a></li>
-        <li><a href="tel:+2347038589258">+234 703 858 9258</a></li>
+        <li><a href="mailto:info@bonassigroup.com"><svg class="topbar__icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg><span class="topbar__text">info@bonassigroup.com</span></a></li>
+        <li><a href="tel:+2347038589258"><svg class="topbar__icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h3.5l1.8 4.6-2.3 1.4a12 12 0 0 0 6 6l1.4-2.3L20 15.5V19a1.9 1.9 0 0 1-2 2A16 16 0 0 1 3 6a1.9 1.9 0 0 1 2-2z"/></svg><span class="topbar__text">+234 703 858 9258</span></a></li>
       </ul>
     </div>
   </div>
@@ -78,13 +78,22 @@
 
     <!-- Hero: the brand statement from the identity guide -->
     <section class="hero" aria-labelledby="hero-title">
-      <!-- Background slideshow: one photo per discipline, crossfading every data-interval milliseconds.
-           The slides line up with the labels in .hero__sectors below, which light up in step. -->
+      <!-- Background slideshow: one photo per service, crossfading every data-interval milliseconds.
+           The slides line up, in order, with the services listed in .hero__services below, which light up in step.
+           Only the first photo loads with the page; main.js loads each of the others (data-src) just before it's needed. -->
       <div class="hero__media" data-slideshow data-interval="5500">
-        <img class="hero__slide hero__slide--oil-gas is-active" src="assets/img/hero-offshore.jpg" alt="" width="2200" height="1237" fetchpriority="high">
-        <img class="hero__slide hero__slide--civil" src="assets/img/hero-civil.jpg" alt="" width="2200" height="1294" fetchpriority="low">
-        <img class="hero__slide hero__slide--petro" src="assets/img/hero-petrochemical.jpg" alt="" width="2200" height="1294" fetchpriority="low">
-        <img class="hero__slide hero__slide--rope" src="assets/img/hero-rope-access.jpg" alt="" width="2200" height="1294" fetchpriority="low">
+        <img class="hero__slide hero__slide--ndt is-active" src="assets/img/hero-ndt.jpg" alt="" width="2000" height="1125" fetchpriority="high">
+        <img class="hero__slide hero__slide--adv-ndt" data-src="assets/img/hero-advanced-ndt.jpg" alt="" width="2000" height="1177">
+        <img class="hero__slide hero__slide--boro" data-src="assets/img/hero-borescoping.jpg" alt="" width="2000" height="1177">
+        <img class="hero__slide hero__slide--rope" data-src="assets/img/hero-rope-access.jpg" alt="" width="2200" height="1294">
+        <img class="hero__slide hero__slide--blast" data-src="assets/img/hero-blasting-painting.jpg" alt="" width="2000" height="1177">
+        <img class="hero__slide hero__slide--facility" data-src="assets/img/hero-offshore.jpg" alt="" width="2200" height="1237">
+        <img class="hero__slide hero__slide--weld" data-src="assets/img/hero-welding.jpg" alt="" width="2000" height="1125">
+        <img class="hero__slide hero__slide--pumps" data-src="assets/img/hero-pumps.jpg" alt="" width="2000" height="1177">
+        <img class="hero__slide hero__slide--valves" data-src="assets/img/hero-valves.jpg" alt="" width="2000" height="1177">
+        <img class="hero__slide hero__slide--scaffold" data-src="assets/img/hero-scaffolding.jpg" alt="" width="2000" height="1126">
+        <img class="hero__slide hero__slide--elec" data-src="assets/img/hero-electrical.jpg" alt="" width="2000" height="1177">
+        <img class="hero__slide hero__slide--civil" data-src="assets/img/hero-civil.jpg" alt="" width="2200" height="1294">
       </div>
       <div class="wrap hero__content">
         <h1 class="hero__title" id="hero-title">
@@ -98,11 +107,19 @@
           <a class="btn btn--ghost" href="contact.html">Talk to our team</a>
         </div>
         <div class="hero__foot">
-          <ul class="hero__sectors">
-            <li class="is-current">Oil &amp; gas</li>
-            <li>Civil engineering</li>
-            <li>Petrochemicals</li>
+          <ul class="hero__services" aria-label="Our services">
+            <li class="is-current">Non-destructive testing</li>
+            <li>Advanced NDT</li>
+            <li>Borescoping</li>
             <li>Rope access</li>
+            <li>Blasting &amp; painting</li>
+            <li>Facility maintenance</li>
+            <li>Welding &amp; fabrication</li>
+            <li>Centrifugal pumps inspection</li>
+            <li>Valves inspection &amp; calibration</li>
+            <li>Scaffolding</li>
+            <li>Electrical &amp; instrumentation troubleshooting</li>
+            <li>Civil engineering</li>
           </ul>
           <img class="hero__mark" src="assets/img/logo-mark-orange.svg" alt="" width="33" height="32">
         </div>
